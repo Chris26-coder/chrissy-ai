@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrissy AI – Medical Assistant</title>
+    <!-- Google Fonts for state-of-the-art typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background grid/glow effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Floating Top Navigation Header -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-text">Chrissy AI Medical assistant</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-link active" id="nav-home">
+                <svg viewBox="0 0 24 24" class="nav-icon"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+                Home
+            </a>
+            <a href="#" class="nav-link" id="nav-new-chat">
+                <svg viewBox="0 0 24 24" class="nav-icon"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM11 5h2v4h4v2h-4v4h-2v-4H7V9h4V5z" fill="currentColor"/></svg>
+                New Chat
+            </a>
+            <a href="#" class="nav-link" id="nav-breathe">
+                <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                Breathe
+            </a>
+            <a href="#" class="nav-link" id="nav-consult">
+                <svg viewBox="0 0 24 24" class="nav-icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" fill="currentColor"/></svg>
+                Consult
+            </a>
+            <a href="#" class="nav-link" id="nav-music">
+                <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/></svg>
+                Music
+            </a>
+            <div class="avatar-container" id="profile-avatar-btn" style="cursor:pointer;">
+                <!-- Premium glassmorphic SVG avatar -->
+                <svg class="user-avatar" viewBox="0 0 32 32">
+                    <circle cx="16" cy="16" r="16" fill="url(#avatar-grad)" />
+                    <circle cx="16" cy="12" r="5" fill="#ffffff" opacity="0.9" />
+                    <path d="M6 26 C8 20, 24 20, 26 26" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="avatar-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0891b2" />
+                            <stop offset="100%" stop-color="#0d9488" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container" id="chat-view">
+        <h1 class="hero-title">Describe your health concern.</h1>
+
+        <!-- Logo & Siri Waveform Area -->
+        <div class="logo-visualization-container">
+            <!-- Animated Canvas for Siri-style Waveform (Aligned to container center) -->
+            <canvas id="waveform-canvas"></canvas>
+
+            <!-- Centered Caduceus Cross Medical Logo -->
+            <div class="medical-logo-outer">
+                <div class="medical-logo-glass">
+                    <svg class="caduceus-svg" viewBox="0 0 100 100">
+                        <defs>
+                            <!-- Linear Gradients for Premium Metallic and Glass Glow -->
+                            <linearGradient id="cross-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.4)" />
+                                <stop offset="50%" stop-color="rgba(165, 243, 252, 0.15)" />
+                                <stop offset="100%" stop-color="rgba(192, 132, 252, 0.25)" />
+                            </linearGradient>
+                            <linearGradient id="staff-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" />
+                                <stop offset="50%" stop-color="#a5f3fc" />
+                                <stop offset="100%" stop-color="#c084fc" />
+                            </linearGradient>
+                            <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        <!-- Rounded Medical Cross Base -->
+                        <path d="M 38,10 
+                                 A 5,5 0 0 1 43,5
+                                 L 57,5 
+                                 A 5,5 0 0 1 62,10
+                                 L 62,38 
+                                 L 90,38 
+                                 A 5,5 0 0 1 95,43
+                                 L 95,57 
+                                 A 5,5 0 0 1 90,62
+                                 L 62,62 
+                                 L 62,90 
+                                 A 5,5 0 0 1 57,95
+                                 L 43,95 
+                                 A 5,5 0 0 1 38,90
+                                 L 38,62 
+                                 L 10,62 
+                                 A 5,5 0 0 1 5,57
+                                 L 5,43 
+                                 A 5,5 0 0 1 10,38
+                                 L 38,38 Z" 
+                              fill="url(#cross-grad)" 
+                              stroke="rgba(255, 255, 255, 0.3)" 
+                              stroke-width="1" />
+                        
+                        <!-- Caduceus Staff inside -->
+                        <g filter="url(#glow-filter)" transform="translate(0, 2)">
+                            <!-- Wings -->
+                            <path d="M 50,30 C 40,25 32,28 25,36 C 35,36 43,33 50,30 Z" fill="url(#staff-grad)" opacity="0.8" />
+                            <path d="M 50,30 C 60,25 68,28 75,36 C 65,36 57,33 50,30 Z" fill="url(#staff-grad)" opacity="0.8" />
+                            
+                            <!-- Central Rod -->
+                            <rect x="48.5" y="24" width="3" height="52" rx="1.5" fill="url(#staff-grad)" />
+                            <!-- Sphere on top of Rod -->
+                            <circle cx="50" cy="22" r="3.5" fill="url(#staff-grad)" />
+                            
+                            <!-- Serpent Left -->
+                            <path d="M 50,70 C 42,66 42,60 50,56 C 58,52 58,46 50,42 C 43,38 45,34 50,32" 
+                                  fill="none" stroke="url(#staff-grad)" stroke-width="2" stroke-linecap="round" />
+                            <!-- Serpent Right -->
+                            <path d="M 50,70 C 58,66 58,60 50,56 C 42,52 42,46 50,42 C 57,38 55,34 50,32" 
+                                  fill="none" stroke="url(#staff-grad)" stroke-width="2" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Log Display Area (Glow Glassmorphic) -->
+        <div class="chat-log-wrapper" id="chat-log-wrapper">
+            <div class="chat-log" id="chat-log">
+                <div class="chat-turn assistant-turn">
+                    <span class="avatar-tag">🩺 Chrissy</span>
+                    <p class="message-content">Hello! I am Chrissy, your local wellness and medical assistant. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glassmorphism Console Input Bar at Bottom -->
+        <div class="console-dock">
+            <div class="console-glass-bar">
+                <input type="text" id="user-input" placeholder="Ask Chrissy or describe your symptoms here..." autocomplete="off" />
+                <button id="send-button" class="btn-send">
+                    <!-- Send Arrow Icon SVG -->
+                    <svg viewBox="0 0 24 24" class="send-icon">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor" />
+                    </svg>
+                    <span>Send</span>
+                </button>
+                <div class="stop-button-container" id="stop-button-container" title="Stop Chrissy from speaking">
+                    <button id="stop-button" class="btn-stop">
+                        <!-- Stop Square Icon SVG -->
+                        <svg viewBox="0 0 24 24" class="stop-icon">
+                            <rect x="6" y="6" width="12" height="12" fill="currentColor" rx="1.5" />
+                        </svg>
+                    </button>
+                    <span class="tooltip-text">Stop Speaking</span>
+                </div>
+                <div class="mic-button-container" title="Click to enable microphone">
+                    <button id="mic-button" class="btn-mic">
+                        <!-- Microphone Icon SVG -->
+                        <svg viewBox="0 0 24 24" class="mic-icon">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor" />
+                        </svg>
+                    </button>
+                    <span class="tooltip-text">Click to enable microphone</span>
+                </div>
+            </div>
+            <!-- Always-Listening Wake-Word Toggle Option -->
+            <div class="hands-free-toggle-wrapper">
+                <label class="switch-container">
+                    <input type="checkbox" id="hands-free-toggle" />
+                    <span class="slider-round"></span>
+                </label>
+                <span class="toggle-label">Always-Listening Wake Word ("Chrissy")</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dedicated Consult View -->
+    <section class="app-container" id="consult-view" style="display: none; align-items: center; padding-top: 100px;">
+        <div class="clinic-list" style="width: 100%; max-width: 700px; display: flex; flex-direction: column; gap: 20px;">
+            <h2 class="hero-title" style="text-align: center; margin-bottom: 20px;">In-Person Consultation</h2>
+            <div class="clinic-card" style="background: rgba(12, 17, 30, 0.7); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+                <img src="/static/prema.jpg" alt="Prema Clinic" style="width: 100%; max-width: 500px; border-radius: 12px; margin-bottom: 20px; border: 2px solid rgba(34, 211, 238, 0.3); box-shadow: 0 10px 20px rgba(0,0,0,0.4);">
+                <strong style="color: #22d3ee; font-size: 1.8rem; margin-bottom: 10px; font-family: var(--font-heading);">Prema Clinic</strong>
+                <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 10px; font-family: var(--font-body);">📍 <a href="https://share.google/IyijJLAK41lzruwvx" target="_blank" style="color: #a855f7; text-decoration: none; font-weight: bold; transition: color 0.2s;">View on Google Maps</a></p>
+                <p style="color: #ccc; font-size: 1.1rem; font-family: var(--font-body);">📞 +91 98440 12414</p>
+            </div>
+            
+            <div class="clinic-card" style="background: rgba(12, 17, 30, 0.7); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+                <img src="/static/clinikk.jpg" alt="Clinikk Health Hub" style="width: 100%; max-width: 500px; border-radius: 12px; margin-bottom: 20px; border: 2px solid rgba(34, 211, 238, 0.3); box-shadow: 0 10px 20px rgba(0,0,0,0.4);">
+                <strong style="color: #22d3ee; font-size: 1.8rem; margin-bottom: 10px; font-family: var(--font-heading);">Clinikk Health Hub</strong>
+                <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 10px; font-family: var(--font-body);">📍 <a href="https://share.google/Q7SiIXO8tt7Sxu4Ya" target="_blank" style="color: #a855f7; text-decoration: none; font-weight: bold; transition: color 0.2s;">View on Google Maps</a></p>
+                <p style="color: #ccc; font-size: 1.1rem; font-family: var(--font-body);">📞 +91 8068301226</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background music player node -->
+    <audio id="tts-audio-player" style="display:none;"></audio>
+
+    <!-- Custom Advanced Breathe UI Full Page View -->
+    <section class="breathe-full-view" id="breathe-view" style="display: none;">
+        <button class="breathe-close-screen" id="breathe-close-btn">&times;</button>
+        <audio id="breathe-audio-player" loop src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_82c2317cda.mp3?filename=soothing-background-music-114488.mp3"></audio>
+        
+        <!-- Massive Animated Background Layers -->
+        <div class="breathe-bg-animations">
+            <!-- Left Flowing Lines -->
+            <svg class="flow-lines left-flow" viewBox="0 0 500 500">
+                <path d="M-100 250 Q100 50 300 250" class="breathe-line" />
+                <path d="M-100 250 Q100 150 300 250" class="breathe-line offset-1" />
+                <path d="M-100 250 Q100 350 300 250" class="breathe-line offset-2" />
+                <path d="M-100 250 Q100 450 300 250" class="breathe-line offset-3" />
+            </svg>
+            
+            <!-- Right Flowing Lines -->
+            <svg class="flow-lines right-flow" viewBox="0 0 500 500">
+                <path d="M600 250 Q400 50 200 250" class="breathe-line" />
+                <path d="M600 250 Q400 150 200 250" class="breathe-line offset-1" />
+                <path d="M600 250 Q400 350 200 250" class="breathe-line offset-2" />
+                <path d="M600 250 Q400 450 200 250" class="breathe-line offset-3" />
+            </svg>
+
+            <!-- Central Caduceus Glow Orb -->
+            <div class="caduceus-orb">
+                <div class="orb-ring ring-outer"></div>
+                <div class="orb-ring ring-inner"></div>
+                
+                <svg class="caduceus-hero-svg" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="hero-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fff" />
+                            <stop offset="50%" stop-color="#22d3ee" />
+                            <stop offset="100%" stop-color="#c084fc" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Wings -->
+                    <path d="M 50 25 C 30 15, 20 20, 15 35 C 25 35, 35 30, 45 35 Z" fill="url(#hero-grad)" opacity="0.9" />
+                    <path d="M 50 25 C 70 15, 80 20, 85 35 C 75 35, 65 30, 55 35 Z" fill="url(#hero-grad)" opacity="0.9" />
+                    <!-- Staff -->
+                    <rect x="47" y="10" width="6" height="70" fill="url(#hero-grad)" rx="3" />
+                    <!-- Snakes (Abstracted) -->
+                    <path d="M 35 45 C 50 35, 50 55, 65 45 C 65 60, 50 45, 35 60" fill="none" stroke="url(#hero-grad)" stroke-width="4" stroke-linecap="round" />
+                    <path d="M 65 55 C 50 45, 50 65, 35 55 C 35 70, 50 55, 65 70" fill="none" stroke="url(#hero-grad)" stroke-width="4" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="breathe-panel-card">
+            
+            <div class="breathe-content-wrapper">
+
+
+                <!-- Center Main Dashboard -->
+                <div class="breathe-main-dashboard">
+
+                    <!-- Phases Animation Area -->
+                    <div class="breathe-phases">
+                        <!-- INHALE -->
+                        <div class="breathe-phase-item" id="phase-inhale">
+                            <div class="breathe-icon-svg">
+                                <!-- Cyan Lungs -->
+                                <svg viewBox="0 0 100 100" class="lung-svg cyan-lung">
+                                    <defs>
+                                        <linearGradient id="lung-grad-cyan" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#06b6d4" />
+                                            <stop offset="100%" stop-color="rgba(6, 182, 212, 0.2)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M 45 30 C 40 20, 25 15, 15 25 C 5 35, 10 70, 20 85 C 30 100, 40 90, 45 80 C 45 80, 45 50, 45 30 Z" fill="url(#lung-grad-cyan)" />
+                                    <path d="M 55 30 C 60 20, 75 15, 85 25 C 95 35, 90 70, 80 85 C 70 100, 60 90, 55 80 C 55 80, 55 50, 55 30 Z" fill="url(#lung-grad-cyan)" />
+                                    <!-- Trachea -->
+                                    <rect x="47" y="10" width="6" height="25" fill="#475569" rx="3" />
+                                </svg>
+                            </div>
+                            <span class="breathe-phase-label">INHALE</span>
+                        </div>
+
+                        <!-- HOLD -->
+                        <div class="breathe-phase-item" id="phase-hold">
+                            <div class="breathe-icon-svg">
+                                <!-- Glowing Geometry Star -->
+                                <svg viewBox="0 0 100 100" class="geom-svg">
+                                    <polygon points="50,10 60,35 85,35 65,55 75,80 50,65 25,80 35,55 15,35 40,35" fill="none" stroke="#fff" stroke-width="2" />
+                                    <polygon points="50,20 75,65 25,65" fill="none" stroke="#fff" stroke-width="2" />
+                                    <polygon points="50,80 75,35 25,35" fill="none" stroke="#fff" stroke-width="2" />
+                                    <circle cx="50" cy="50" r="12" fill="#fff" filter="blur(4px)" class="geom-glow-core" />
+                                </svg>
+                            </div>
+                            <span class="breathe-phase-label">HOLD</span>
+                        </div>
+
+                        <!-- EXHALE -->
+                        <div class="breathe-phase-item" id="phase-exhale">
+                            <div class="breathe-icon-svg">
+                                <!-- Purple Lungs with 'smoke' fading out -->
+                                <svg viewBox="0 0 100 100" class="lung-svg purple-lung">
+                                    <defs>
+                                        <linearGradient id="lung-grad-purple" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#a855f7" />
+                                            <stop offset="100%" stop-color="rgba(168, 85, 247, 0.2)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M 45 30 C 40 20, 25 15, 15 25 C 5 35, 10 70, 20 85 C 30 100, 40 90, 45 80 C 45 80, 45 50, 45 30 Z" fill="url(#lung-grad-purple)" />
+                                    <path d="M 55 30 C 60 20, 75 15, 85 25 C 95 35, 90 70, 80 85 C 70 100, 60 90, 55 80 C 55 80, 55 50, 55 30 Z" fill="url(#lung-grad-purple)" />
+                                    <rect x="47" y="10" width="6" height="25" fill="#475569" rx="3" />
+                                    <path class="smoke-path" d="M50 10 C 60 -5, 70 -5, 80 10" fill="none" stroke="rgba(168, 85, 247, 0.5)" stroke-width="6" stroke-linecap="round" filter="blur(4px)" />
+                                </svg>
+                            </div>
+                            <span class="breathe-phase-label">EXHALE</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress and Main Start Button Area -->
+                    <div class="breathe-progress-row">
+                        <div class="breathe-center-btn-wrapper">
+                            <button class="breathe-start-btn" id="breathe-start-btn">
+                                <div class="spiral-container" id="breathe-spiral">
+                                    <svg viewBox="0 0 100 100" class="spiral-svg">
+                                        <path d="M50 50 C 50 40, 65 40, 65 50 C 65 65, 40 65, 40 50 C 40 30, 75 30, 75 50 C 75 75, 25 75, 25 50 C 25 20, 85 20, 85 50 C 85 85, 15 85, 15 50" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="breathe-progress-bar-wrapper">
+                            <div class="breathe-progress-bar">
+                                <div class="breathe-progress-fill" id="breathe-main-progress-fill"></div>
+                                <div class="breathe-progress-thumb" id="breathe-main-progress-thumb"></div>
+                            </div>
+                        </div>
+                        <span class="breathe-timer-text" id="breathe-timer-text">0:00 / 5:00</span>
+                    </div>
+
+                    <!-- Footer Data -->
+                    <div class="breathe-footer-row">
+                        <div class="breathe-stat-box">
+                            <span class="stat-label">Cycle Duration</span>
+                            <div class="stat-value-pill">4-7-8</div>
+                        </div>
+                        <div class="breathe-stat-box">
+                            <span class="stat-label">Reps</span>
+                            <div class="stat-value-pill" id="breathe-reps-text">0</div>
+                        </div>
+                        <div class="breathe-stat-box right-align">
+                            <div class="stat-row">
+                                <span class="stat-label">Audio Focus</span>
+                                <label class="switch-container micro-switch">
+                                    <input type="checkbox" id="breathe-audio-toggle" checked />
+                                    <span class="slider-round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Lo-Fi Music Player Overlay -->
+    <div id="music-overlay" style="display: none;">
+        <button class="music-close" id="music-close-btn">&times;</button>
+        <div class="music-player-card">
+            <div class="music-header">
+                <div>
+                    <h3 class="music-title" id="music-title">AMBIENT NEURAL WAVES</h3>
+                    <p class="music-subtitle" id="music-subtitle">Chrissy Soundscapes</p>
+                </div>
+                <div class="music-sparkle">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="currentColor"/></svg>
+                </div>
+            </div>
+            
+            <div class="music-waveform">
+                <!-- Decorative SVG waveform to match mockup -->
+                <svg viewBox="0 0 400 40" preserveAspectRatio="none" class="waveform-svg">
+                    <path class="waveform-path" fill="none" stroke="url(#waveform-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="waveform-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#06b6d4" />
+                            <stop offset="50%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#a855f7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="music-progress-container">
+                <span class="music-time" id="music-time-current">00:00</span>
+                <div class="music-progress-bar-wrapper" id="music-progress-wrapper">
+                    <div class="music-progress-bar">
+                        <div class="music-progress-fill" id="music-progress-fill"></div>
+                        <div class="music-progress-thumb" id="music-progress-thumb"></div>
+                    </div>
+                </div>
+                <span class="music-time" id="music-time-total">00:00</span>
+            </div>
+
+            <div class="music-controls-layout">
+                <div class="music-left-controls">
+
+                    <button class="music-btn small active" id="music-btn-repeat">
+                        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+
+                <div class="music-center-controls">
+                    <button class="music-btn" id="music-btn-prev">
+                        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="music-btn large" id="music-btn-playpause">
+                        <svg viewBox="0 0 24 24" id="icon-play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                        <svg viewBox="0 0 24 24" id="icon-pause" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="music-btn" id="music-btn-next">
+                        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+
+                <div class="music-right-controls">
+                    <div class="music-hires-toggle">
+                        <span class="music-hires-label">Hi-Res Audio Stream</span>
+                        <label class="switch-container small-switch">
+                            <input type="checkbox" id="hires-toggle" checked />
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+                    <div class="music-volume-container">
+                        <svg viewBox="0 0 24 24" class="vol-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+                        <div class="music-volume-wrapper" id="music-volume-wrapper">
+                            <div class="music-volume-bar">
+                                <div class="music-volume-fill" id="music-volume-fill"></div>
+                                <div class="music-volume-thumb" id="music-volume-thumb"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden actual audio player for music -->
+    <audio id="bg-music-player" style="display:none;"></audio>
+    <!-- Login Modal -->
+    <div id="login-modal-overlay" class="login-modal-overlay" style="display: none;">
+        <div class="login-modal-card">
+            <button class="breathe-close-screen" id="login-close-btn">&times;</button>
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="login-subtitle">Sign in to sync your health data</p>
+            
+            <form class="login-form" id="register-form" style="display: none;">
+                <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.2rem; text-align: center;">Create an Account</h3>
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>First Name</label>
+                        <input type="text" id="reg-firstname" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Last Name</label>
+                        <input type="text" id="reg-lastname" required>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Phone Number</label>
+                        <input type="tel" id="reg-phone" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Date of Birth</label>
+                        <input type="date" id="reg-dob" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Address</label>
+                    <input type="text" id="reg-address" required>
+                </div>
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" id="reg-city" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <button type="submit" class="btn-primary-login" id="reg-submit-btn">Register</button>
+                <a href="#" id="back-to-login-from-reg" style="color: #22d3ee; font-size: 0.85rem; text-decoration: none; margin-top: 10px; display: block; text-align: center;">Back to Login</a>
+            </form>
+
+            <form class="login-form" id="login-form">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary-login" id="login-submit-btn">Sign In</button>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                    <a href="#" id="show-register-link" style="color: #22d3ee; font-size: 0.85rem; text-decoration: none;">Create an account</a>
+                    <a href="#" id="show-forgot-link" style="color: #a855f7; font-size: 0.85rem; text-decoration: none;">Forgot password?</a>
+                </div>
+            </form>
+
+            <form class="login-form" id="forgot-form" style="display: none;">
+                <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 15px;">Enter your email to receive an OTP.</p>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="forgot-email" placeholder="you@example.com" required>
+                </div>
+                <button type="submit" class="btn-primary-login" id="forgot-submit-btn">Send OTP</button>
+                <a href="#" id="back-to-login-from-forgot" style="color: #22d3ee; font-size: 0.85rem; text-decoration: none; margin-top: 10px; display: block; text-align: center;">Back to Login</a>
+            </form>
+
+            <form class="login-form" id="reset-form" style="display: none;">
+                <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 15px;">Enter the OTP sent to your email.</p>
+                <div class="input-group">
+                    <label>OTP Code</label>
+                    <input type="text" id="reset-otp" placeholder="123456" required>
+                </div>
+                <div class="input-group">
+                    <label>New Password</label>
+                    <input type="password" id="reset-new-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary-login" id="reset-submit-btn">Reset Password</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
